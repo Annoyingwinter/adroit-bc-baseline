@@ -1,0 +1,25 @@
+# BC-MLP hyperparameters (from the handoff spec, 2026-12-05)
+model:
+  type: MLP
+  hidden: [256, 256, 256]
+  loss: MSE
+optimizer:
+  type: Adam
+  lr: 0.001
+training:
+  steps: 50000
+  eval_every_steps: 5000
+  eval_episodes: 50
+tasks: [door, pen, hammer, relocate]
+data: [expert, human]
+seeds: [0, 1, 2]
+env:
+  python: "3.10"
+  mujoco_gl: egl
+  conda_env: dexhand
+notes:
+  - Stop and report if a single task-seed run exceeds 1 hour.
+  - Dataset IDs to be confirmed at runtime via `minari list remote`
+    (expected D4RL/<task>/expert-v2 and D4RL/<task>/human-v2).
+  - Success key: info["success"] (or is_success / goal_achieved if the
+    installed version uses another name — record the actual key).
