@@ -17,16 +17,6 @@ relocate,random,0,0,0.0000
 pen,expert_replay,0,0,0.8330
 hammer,expert_replay,0,0,0.7752
 relocate,expert_replay,0,0,0.9868
-door,expert,0,5000,1.0000
-door,expert,0,10000,1.0000
-door,expert,0,15000,1.0000
-door,expert,0,20000,1.0000
-door,expert,0,25000,1.0000
-door,expert,0,30000,1.0000
-door,expert,0,35000,1.0000
-door,expert,0,40000,1.0000
-door,expert,0,45000,1.0000
-door,expert,0,50000,1.0000
 door,expert,1,5000,1.0000
 door,expert,1,10000,1.0000
 door,expert,1,15000,1.0000

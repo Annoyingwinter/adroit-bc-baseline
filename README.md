@@ -13,13 +13,19 @@ Numbers only from real runs. A cell with `—` has not been run yet; nothing her
 | hammer | 0.0000 | 0.7752 | 1.0000 ± 0.0000 | 0.1400 ± 0.0200 |
 | relocate | 0.0000 | 0.9868 | 1.0000 ± 0.0000 | 0.0200 ± 0.0000 |
 
-BC numbers are the mean ± sample std of the best success rate over seeds 0/1/2 (50-episode evals); see `results/results.csv` for the per-seed rows. Random is 50 episodes; expert replay is the dataset trajectories (door/human is 25 episodes, 6729 transitions; other expert sets 5000 episodes).
+BC numbers in the table are the mean ± sample std of the **best checkpoint** over seeds 0/1/2 (each seed's best of its 10 evals at 50 episodes each); see `results/results.csv` for the per-seed rows. For reference, the **final checkpoint** (step 50000) means are lower on human data: door expert 1.0000 / human 0.0400, pen expert 0.8333 / human 0.6000, hammer expert 1.0000 / human 0.1067, relocate expert 0.9933 / human 0.0000.
 
-Success rate = fraction of evaluation episodes with `info["success"]` (key name as found in the installed version). BC numbers are mean ± std over seeds 0/1/2; see `results/results.csv` for the per-seed rows.
+Demonstration data size (episodes, from `env.txt`): expert — door 5000, pen 4958, hammer 5000, relocate 5000; human — 25 episodes on every task. Random is 50 episodes; expert replay is the dataset trajectories.
+
+Success rate = fraction of evaluation episodes with `info["success"]` (key name as found in the installed version).
 
 ## Curves
 
-`results/curves.png` — success rate vs training step, 4 subplots (one per task). Generated from `results/results.csv` (258 rows).
+`results/curves.png` — success rate vs training step, 4 subplots (one per task). Generated from `results/results.csv` (248 rows).
+
+## Videos
+
+Best-policy rollouts, ≤10 s each, recorded in MuJoCo (`render_mode='rgb_array'`, for viewing only — the policy itself takes the state vector, not video): `results/door_best.mp4`, `results/pen_best.mp4`, `results/hammer_best.mp4`, `results/relocate_best.mp4`.
 
 ## Observations
 
